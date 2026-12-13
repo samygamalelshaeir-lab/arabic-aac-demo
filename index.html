@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="لوحة تواصل عربية بالفأرة أو اليد أو الرأس أو العين"><title>لوحة الكلام</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="board">
+  <header><div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 6h16a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-8l-4 4v-4H8a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z"/><path d="M11 15h1m3 0h2m3 0h1" stroke-linecap="round"/></svg></span><h1>لوحة الكلام</h1></div>
+  <nav aria-label="طريقة التحكم"><button type="button" data-mode="mouse" aria-pressed="true">الفأرة</button><button type="button" data-mode="hand" aria-pressed="false">اليد</button><button type="button" data-mode="head" aria-pressed="false">الرأس</button><button type="button" data-mode="gaze" aria-pressed="false">العين</button><button type="button" id="center" hidden></button></nav>
+  <p class="help">اثبت فوق أي اختيار، ثم اثبت فوق زر التأكيد.</p>
+  <div class="section"><h2 id="page-title">اختر عبارة</h2><p id="mode-status" role="status">التحكّم بالفأرة • الكاميرا متوقفة</p></div>
+  </header>
+  <section id="grid" aria-label="خيارات الكلام"></section>
+  <section id="strip" class="surface">
+    <p id="announce" aria-live="polite">لن يُنطَق شيء قبل التأكيد</p><p id="hint">مرّر المؤشر فوق أحد الاختيارات</p>
+    <div id="actions" hidden><button type="button" id="confirm"></button><button type="button" id="cancel">إلغاء</button></div>
+  </section>
+  <video id="preview" autoplay muted playsinline hidden aria-label="معاينة الكاميرا"></video>
+  <svg id="feedback" aria-hidden="true"><line id="gaze-line" hidden/><circle id="origin" r="4" hidden/><circle id="pointer" r="9" hidden/><circle id="center-dot" r="3" hidden/></svg>
+  <div id="calibration" hidden aria-live="polite"><p id="cal-instruction"></p><div id="cal-dot"></div></div>
+</main>
+<script type="module" src="app.js"></script>
+</body></html>
