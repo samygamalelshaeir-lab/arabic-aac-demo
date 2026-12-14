@@ -1,13 +1,15 @@
-# Arabic AAC Board | Browser Demo
+# Arabic AAC board, browser demo
 
-This repository is the browser demo build of the Arabic AAC board. It is an Egyptian Arabic communication board for a person who cannot speak: select a phrase with a mouse, hand, head, or eye-gaze control, and the app speaks it aloud.
+This is the browser version of an app I am building. It is a board of Egyptian Arabic phrases for someone who cannot speak. They pick a phrase with a mouse, hand, head or eye, and the app says it out loud.
 
-There is no build step or backend server. To try it locally, run `python -m http.server 8000 --bind 127.0.0.1` from this folder, then open `http://localhost:8000/`. Do not open `index.html` directly, because the camera and JavaScript modules need a valid context.
+Nothing to install. Open the page and use it.
 
-- The app starts in mouse mode. Click once inside the page to enable audio if the browser asks. Dwell over a phrase for half a second, then dwell for less than a second over **Speak now**. Move to an empty area to start again. **Cancel** or `Esc` cancels the selection before speech; an unconfirmed selection expires after 12 seconds. Navigation and typing use the same confirmation step without speech.
-- **Something else** opens five categories, each with eight phrases. The Arabic typing board has space, delete, and speak-text controls.
-- Choose Hand, Head, or Eye and allow camera access. Hand mode tracks the index finger or an open palm; Head mode tracks the nose position. If the camera or tracking cannot start, the board returns to mouse mode. Choosing Mouse stops the camera. MediaPipe and its models are loaded when a camera mode is selected; camera images are processed in the browser and are not sent by the app.
-- **Eye** is experimental. Sit in good lighting and keep your head still. Follow the four points with your eyes without moving your head; the points advance automatically. The dashed line in the eye preview shows the estimated gaze position. Recalibrate after changing your sitting position or window size. This is an approximate estimate; accuracy has not been measured with a person using a live laptop camera. If unstable, try head, hand, or mouse control.
-- **The ten base phrases use recorded Egyptian Arabic audio.** Category phrases and typed text depend on an Arabic voice provided by the browser or operating system; the app prefers a local voice when available. The browser may manage other voices through a service it uses. If no Arabic voice is available, the text stays visible and a clear message appears; it will not speak in another language. There is no word learning or prediction.
+The ten phrases on the first screen have real recorded Egyptian audio. The categories and the keyboard use whatever Arabic voice your browser or system has, and if there is none the app shows the text and tells you instead of speaking in another language.
 
-Do not rely on this experimental build as the only way to communicate, especially in an emergency. Try the pointer movement and check that the recordings are clear and suitable for the intended user first. The app does not call anyone or request real-world help; it only displays and speaks the selected phrase.
+Eye control is experimental. A laptop camera is not an eye tracker and it is affected by light, glasses and head movement. Mouse, hand and head are steadier.
+
+If you want to run it locally, serve the folder rather than opening index.html directly, because the camera and the JavaScript modules need a proper context:
+
+    python -m http.server 8000 --bind 127.0.0.1
+
+This is the demo, not the full app. The full source is in a private repo.
